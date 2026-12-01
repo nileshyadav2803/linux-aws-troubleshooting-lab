@@ -44,14 +44,14 @@ Each scenario is written as a **standalone, beginner-friendly troubleshooting gu
 
 | # | Area | Scenario | Typical error you will see | Guide |
 |---|------|----------|----------------------------|-------|
-| 1 | Linux | Disk Space Management | `No space left on device` | [PDF](linux/01_Disk_Space_Management.pdf) |
-| 2 | Linux | File Permission Issues | `Permission denied` | [PDF](linux/02_File_Permission_Issues.pdf) |
-| 3 | Linux | Service Startup Failures | `Job for nginx.service failed` | [PDF](linux/03_Service_Startup_Failures.pdf) |
-| 4 | Linux | Port Conflicts | `Address already in use` | [PDF](linux/04_Port_Conflicts.pdf) |
-| 5 | AWS | EC2 SSH Connectivity Issues | `Connection timed out`, `Permission denied (publickey)` | [PDF](aws/05_EC2_SSH_Connectivity.pdf) |
-| 6 | AWS | Web Server Accessibility | Site not loading, `403 Forbidden`, `Connection refused` | [PDF](aws/06_Web_Server_Accessibility.pdf) |
-| 7 | AWS | S3 Access Denied Errors | `AccessDenied`, `403 Forbidden` | [PDF](aws/07_S3_Access_Denied.pdf) |
-| 8 | AWS | IAM Authorization Failures | `UnauthorizedOperation`, `not authorized to perform` | [PDF](aws/08_IAM_Authorization_Failures.pdf) |
+| 1 | Linux | Disk Space Management | `No space left on device` | [PDF](01_Disk_Space_Management.pdf) |
+| 2 | Linux | File Permission Issues | `Permission denied` | [PDF](02_File_Permission_Issues.pdf) |
+| 3 | Linux | Service Startup Failures | `Job for nginx.service failed` | [PDF](03_Service_Startup_Failures.pdf) |
+| 4 | Linux | Port Conflicts | `Address already in use` | [PDF](04_Port_Conflicts.pdf) |
+| 5 | AWS | EC2 SSH Connectivity Issues | `Connection timed out`, `Permission denied (publickey)` | [PDF](05_EC2_SSH_Connectivity.pdf) |
+| 6 | AWS | Web Server Accessibility | Site not loading, `403 Forbidden`, `Connection refused` | [PDF](06_Web_Server_Accessibility.pdf) |
+| 7 | AWS | S3 Access Denied Errors | `AccessDenied`, `403 Forbidden` | [PDF](07_S3_Access_Denied.pdf) |
+| 8 | AWS | IAM Authorization Failures | `UnauthorizedOperation`, `not authorized to perform` | [PDF](08_IAM_Authorization_Failures.pdf) |
 
 ---
 
@@ -99,7 +99,7 @@ For AWS server problems the layers are checked from the outside in:
 - **Root causes covered:** Logs growing without rotation, large leftover files, inode exhaustion, deleted files held open by a process.
 - **Fix and prevention:** Truncate or remove the unneeded files, shrink journal logs, restart the holding process, verify with `df -h`; set up `logrotate` to prevent a repeat.
 
-[Open the guide](linux/01_Disk_Space_Management.pdf)
+[Open the guide](01_Disk_Space_Management.pdf)
 </details>
 
 <details>
@@ -111,7 +111,7 @@ For AWS server problems the layers are checked from the outside in:
 - **Root causes covered:** Wrong mode, missing execute bit, wrong owner or group, missing folder `x` permission.
 - **Fix and prevention:** `chmod` with the smallest permission that works, `chown` / `chgrp`, `usermod -aG` for group access. Never `chmod 777`; follow least privilege.
 
-[Open the guide](linux/02_File_Permission_Issues.pdf)
+[Open the guide](02_File_Permission_Issues.pdf)
 </details>
 
 <details>
@@ -123,7 +123,7 @@ For AWS server problems the layers are checked from the outside in:
 - **Root causes covered:** Configuration errors, port conflicts, missing files or permissions, full disk, service not enabled.
 - **Fix and prevention:** Restore or correct the config, free the port, `systemctl enable`, verify with `systemctl is-active`, `is-enabled` and `curl`. Always back up and run the config test before restarting.
 
-[Open the guide](linux/03_Service_Startup_Failures.pdf)
+[Open the guide](03_Service_Startup_Failures.pdf)
 </details>
 
 <details>
@@ -135,7 +135,7 @@ For AWS server problems the layers are checked from the outside in:
 - **Root causes covered:** A second web server, a forgotten test process, an old copy of the application, a Docker container publishing the port, and privileged ports used without root (a different error that looks similar).
 - **Fix and prevention:** Stop or disable the conflicting service, stop the stray process, or move the service to another port. Manage applications with `systemd`.
 
-[Open the guide](linux/04_Port_Conflicts.pdf)
+[Open the guide](04_Port_Conflicts.pdf)
 </details>
 
 <details>
@@ -147,7 +147,7 @@ For AWS server problems the layers are checked from the outside in:
 - **Root causes covered:** Missing Security Group rule or changed source IP, changed public IP, key file permissions, wrong default user, no Internet Gateway route, `sshd` stopped.
 - **Fix and prevention:** Correct the rule, use the right IP or an Elastic IP, `chmod 400` on the key, use the correct user (`ec2-user`), and allow SSH only from a known IP.
 
-[Open the guide](aws/05_EC2_SSH_Connectivity.pdf)
+[Open the guide](05_EC2_SSH_Connectivity.pdf)
 </details>
 
 <details>
@@ -159,7 +159,7 @@ For AWS server problems the layers are checked from the outside in:
 - **Root causes covered:** Missing port 80 rule, stopped service, config typo, service listening only on localhost, `403` and `404` file problems, wrong or changed IP.
 - **Fix and prevention:** Add the missing rule, repair and restart the service, fix file permissions, use an Elastic IP, and test the config before every restart.
 
-[Open the guide](aws/06_Web_Server_Accessibility.pdf)
+[Open the guide](06_Web_Server_Accessibility.pdf)
 </details>
 
 <details>
@@ -171,7 +171,7 @@ For AWS server problems the layers are checked from the outside in:
 - **Root causes covered:** Missing Allow, bucket ARN vs. `bucket/*` mix-up, explicit Deny, old access keys overriding the instance role, private-by-default objects.
 - **Fix and prevention:** A least-privilege policy with the correct resource ARNs, IAM roles instead of stored keys, Block Public Access kept on, and presigned URLs for temporary sharing.
 
-[Open the guide](aws/07_S3_Access_Denied.pdf)
+[Open the guide](07_S3_Access_Denied.pdf)
 </details>
 
 <details>
@@ -183,7 +183,7 @@ For AWS server problems the layers are checked from the outside in:
 - **Root causes covered:** Missing or wrong permission, explicit Deny, wrong or inactive credentials, role not attached or not trusted.
 - **Fix and prevention:** Attach a least-privilege policy to a group, use roles for EC2, never commit access keys, and verify with `--dry-run`.
 
-[Open the guide](aws/08_IAM_Authorization_Failures.pdf)
+[Open the guide](08_IAM_Authorization_Failures.pdf)
 </details>
 
 ---
@@ -213,16 +213,14 @@ Every scenario PDF uses the same structure, so any guide can be followed without
 linux-aws-troubleshooting-lab/
 ├── README.md
 ├── 00_Golden_Rules_of_Troubleshooting.pdf
-├── linux/
-│   ├── 01_Disk_Space_Management.pdf
-│   ├── 02_File_Permission_Issues.pdf
-│   ├── 03_Service_Startup_Failures.pdf
-│   └── 04_Port_Conflicts.pdf
-└── aws/
-    ├── 05_EC2_SSH_Connectivity.pdf
-    ├── 06_Web_Server_Accessibility.pdf
-    ├── 07_S3_Access_Denied.pdf
-    └── 08_IAM_Authorization_Failures.pdf
+├── 01_Disk_Space_Management.pdf
+├── 02_File_Permission_Issues.pdf
+├── 03_Service_Startup_Failures.pdf
+├── 04_Port_Conflicts.pdf
+├── 05_EC2_SSH_Connectivity.pdf
+├── 06_Web_Server_Accessibility.pdf
+├── 07_S3_Access_Denied.pdf
+└── 08_IAM_Authorization_Failures.pdf
 ```
 
 ---
